@@ -1,0 +1,36 @@
+{
+  "policy_id": "risk_policy_v0.1",
+  "version": "0.1",
+  "effective_date": "2026-04-28",
+  "description": "Política inicial de avaliação de risco para o FoundLab Decision Evaluation Lab.",
+
+  "score_thresholds": {
+    "approved_max": 39,
+    "review_min": 40,
+    "review_max": 69,
+    "rejected_min": 70
+  },
+    
+  "mandatory_overrides": {
+    "sanction_flag": "rejected",
+    "kyc_completeness_below_0_5": "review_or_rejected"
+  },
+
+  "weights": {
+    "document_inconsistency_score": 30,
+    "adverse_media_score": 20,
+    "transaction_risk": 15,
+    "chargeback_risk": 15,
+    "pep_flag": 20,
+    "sanction_flag": 100
+  },
+
+  "normalization": {
+    "transaction_volume_cap": 500000,
+    "chargeback_cap": 10
+  },
+
+  "kyc_override_threshold": 0.5,
+  "model_type": "deterministic_rules_v0",
+  "ledger_status": "simulated"
+}
